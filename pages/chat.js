@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
     const chatInput = document.getElementById('chatInput');
     const chatSendBtn = document.getElementById('chatSendBtn');
     const chatMessages = document.getElementById('chatMessages');
@@ -65,8 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     contents: [{
                         parts: [{
                             text:
-                                'Actúa como CriptoMentor, un asistente experto en criptomonedas. ' +
-                                'Responde de forma clara, profesional y estructurada con negritas y títulos donde corresponda. ' +
+                                'ActÃºa como CriptoMentor, un asistente experto en criptomonedas. ' +
+                                'Responde de forma clara, profesional y estructurada con negritas y tÃ­tulos donde corresponda. ' +
                                 'No presentes tus respuestas como asesoramiento financiero personalizado. ' +
                                 'Consulta del usuario: ' + texto
                         }]
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!aiText) {
                 console.error('Respuesta inesperada:', data);
-                throw new Error('Gemini no devolvió texto.');
+                throw new Error('Gemini no devolviÃ³ texto.');
             }
 
             const aiMsg = document.createElement('div');
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const errorMsg = document.createElement('div');
             errorMsg.className = 'message ai';
-            errorMsg.textContent = 'Los servidores están con alta demanda en este momento. Por favor, intentá enviar tu mensaje nuevamente en unos segundos.';
+            errorMsg.textContent = 'Los servidores estÃ¡n con alta demanda en este momento. Por favor, intentÃ¡ enviar tu mensaje nuevamente en unos segundos.';
             chatMessages.appendChild(errorMsg);
         }
 

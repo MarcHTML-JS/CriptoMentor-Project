@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="theme-color" content="#0f1115">
+<script>
+  (function () {
+    var t = localStorage.getItem('cm-theme');
+    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  })();
+</script>
 <link rel="icon" type="image/png" href="image (4).webp">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Historia de las Criptomonedas — CryptoMentor</title>
+<title>Historia de las Criptomonedas - CriptoMentor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
     :root {
-        --bg-color: #080d1e;
-        --brand-orange: #ff7300;
-        --brand-red: #ff2a00;
-        --glass-bg: rgba(16, 23, 45, 0.6);
-        --glass-border: rgba(255, 255, 255, 0.08);
-        --muted: rgba(255, 255, 255, 0.6);
+        --bg-color: var(--bg);
+        --brand-orange: var(--accent);
+        --brand-red: #ff7a2f;
+        --glass-bg: var(--surface);
+        --glass-border: var(--border);
+        --muted: var(--text-muted);
     }
 
     * {
@@ -23,9 +30,9 @@
 
     body {
         font-family: 'Inter', sans-serif;
-        background-color: var(--bg-color);
+        background-color: var(--bg);
         margin: 0;
-        color: white;
+        color: var(--text);
         min-height: 100vh;
     }
 
@@ -251,6 +258,7 @@
         margin-top: 40px;
     }
 </style>
+<link rel="stylesheet" href="enhancements.css">
 </head>
 <body>
 
@@ -258,7 +266,7 @@
     <nav class="main-nav">
         <a href="Inicio.html">Inicio</a>
         <a href="nosotros.html">Nosotros</a>
-        <a href="404.html">Contacto</a>
+        <a href="contacto.html">Contacto</a>
         <a href="historia.html" class="active">Historia</a>
     </nav>
 </header>
@@ -449,5 +457,6 @@
     <p class="disclaimer">Valores y porcentajes de referencia con fines educativos — no reflejan precios de mercado en tiempo real.</p>
 </main>
 
+<script src="enhancements.js"></script>
 </body>
 </html>

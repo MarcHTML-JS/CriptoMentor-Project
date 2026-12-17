@@ -1,19 +1,27 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-  <link rel="icon" type="image/png" href="../image (4).webp">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nosotros — CryptoMentor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="nosotros.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1115">
+  <script>
+    (function () {
+      var t = localStorage.getItem("cm-theme");
+      document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="image (4).webp">
+  <title>Nosotros - CriptoMentor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="enhancements.css">
+  <link rel="stylesheet" href="nosotros.css">
 </head>
 <body>
 
 <header class="site-header">
   <nav class="main-nav">
-    <a href="404.html">Contacto</a>
+    <a href="contacto.html">Contacto</a>
     <a href="nosotros.html" class="active">Nosotros</a>
     <a href="Inicio.html">Inicio</a>
     <a href="historia.html">Historia</a>
@@ -23,14 +31,15 @@
 <main>
   <section class="project-info" id="proyecto">
     <div class="info-content">
-      <h2>Sobre CryptoMentor</h2>
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Sobre CriptoMentor</h2>
       <p>
-        CryptoMentor nació en 2026 como un proyecto que combina mentoría financiera
+        CryptoMentor naciÃ³ en 2026 como un proyecto que combina mentorÃ­a financiera
         humana con modelos de inteligencia artificial, con el objetivo de acercar
-        el análisis de mercados cripto a inversionistas de todos los niveles.
+        el anÃ¡lisis de mercados cripto a inversionistas de todos los niveles.
       </p>
       <div class="project-meta">
-        <span>Versión 1.0</span>
+        <span>VersiÃ³n 1.0</span>
         <span>Lanzamiento: 2026</span>
         <span>Creado por: Equipo CryptoMentor</span>
       </div>
@@ -44,6 +53,8 @@
     </div>
   </section>
 </main>
+
+<script src="enhancements.js"></script>
 
 </body>
 </html>

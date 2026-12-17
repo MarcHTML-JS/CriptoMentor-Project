@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="theme-color" content="#0f1115">
+  <script>
+    (function () {
+      var t = localStorage.getItem('cm-theme');
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CriptoMentor PRO - Plataforma de Trading Avanzada</title>
+  <link rel="icon" href="image (4).webp">
+  <link rel="stylesheet" href="enhancements.css">
+  <link rel="stylesheet" href="Operar.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <a href="Inicio.html" class="brand-logo" title="Volver al inicio">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff8a00" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <div class="brand-text">
+          <span>CriptoMentor</span>
+          <span class="badge-pro">PRO</span>
+        </div>
+      </a>
+
+      <div class="open-assets-tabs">
+        <div class="asset-tab active" id="tab-btc">
+          <span class="tab-icon">₿</span>
+          <span class="tab-name">BTC/USD</span>
+          <span class="tab-payout">87%</span>
+        </div>
+        <button class="add-asset-btn" id="btnAddAsset" title="Abrir nuevo activo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="top-bar-right">
+      <div class="account-wrapper" id="accountDropdownBtn">
+        <div class="account-info">
+          <span class="account-type" id="accTypeDisplay">CUENTA DE PRÁCTICA</span>
+          <span class="account-balance" id="accBalanceDisplay">$10,000.00</span>
+        </div>
+        <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        
+        <div class="account-dropdown-menu" id="accountMenu">
+          <div class="account-option active" id="selectDemoAcc">
+            <div class="acc-indicator demo"></div>
+            <div class="acc-details">
+              <span class="acc-title">Cuenta de Práctica</span>
+              <span class="acc-val" id="demoBalanceVal">$10,000.00</span>
+            </div>
+            <button class="btn-refresh" id="btnRefreshDemo" title="Recargar saldo">↻</button>
+          </div>
+          <div class="account-option" id="selectRealAcc">
+            <div class="acc-indicator real"></div>
+            <div class="acc-details">
+              <span class="acc-title">Cuenta Real</span>
+              <span class="acc-val" id="realBalanceVal">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-deposit-main" id="btnDepositMain">Depósito</button>
+      
+      <div class="user-profile-btn" title="Perfil y Ajustes">
+        <img src="https://ui-avatars.com/api/?name=User&background=30363e&color=fff" alt="User">
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    
+    <aside class="left-sidebar">
+      <div class="sidebar-menu-top">
+        <button class="sidebar-btn" title="Portafolio Total">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Portafolio</span>
+        </button>
+        <button class="sidebar-btn active" title="Historial de Trading">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Historial</span>
+        </button>
+        <button class="sidebar-btn" title="Chats y Soporte">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Chats</span>
+        </button>
+        <button class="sidebar-btn" title="Tabla de Posiciones">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          <span>Líderes</span>
+        </button>
+        <button class="sidebar-btn" title="Análisis de Mercado">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Análisis</span>
+        </button>
+        <button class="sidebar-btn" title="Video Tutoriales">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+          <span>Tutoriales</span>
+        </button>
+      </div>
+      <div class="sidebar-menu-bottom">
+        <button class="sidebar-btn" title="Más opciones">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="chart-area" id="chartWrapper">
+      
+      <div class="chart-top-overlay">
+        <div class="chart-info-box">
+          <h1 id="chartMainTitle">BTC/USD</h1>
+          <div class="chart-price-row">
+            <span class="live-price" id="chartLivePrice">$62,150.00</span>
+            <span class="live-change up" id="chartLiveChange">+1.24%</span>
+          </div>
+        </div>
+        <div class="zoom-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          Usa la rueda del ratón (Scroll) para acercar o alejar el gráfico
+        </div>
+      </div>
+
+      <div class="chart-tools-bar">
+        <button class="tool-btn" title="Tipo de gráfico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        </button>
+        <button class="tool-btn" title="Tiempo de vela">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </button>
+        <button class="tool-btn" title="Herramientas gráficas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        </button>
+        <button class="tool-btn" title="Indicadores">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </button>
+      </div>
+
+      <div class="market-sentiment">
+        <div class="sentiment-buyers" id="sentBuyers" style="height: 65%;">65%</div>
+        <div class="sentiment-sellers" id="sentSellers" style="height: 35%;">35%</div>
+      </div>
+
+      <canvas id="mainChartCanvas"></canvas>
+
+      <div class="floating-trades-container" id="floatingTradesBox"></div>
+
+    </main>
+
+    <aside class="trading-panel">
+      
+      <div class="panel-section">
+        <div class="section-header">
+          <span class="section-label">Tiempo</span>
+          <span class="section-sublabel">Restante</span>
+        </div>
+        <div class="input-control-row">
+          <button class="btn-adjust" id="btnTimeSub">−</button>
+          <div class="value-display time-display">
+            <span id="tradeTimeValue">00:30</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <button class="btn-adjust" id="btnTimeAdd">+</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-header">
+          <span class="section-label">Importe</span>
+        </div>
+        <div class="input-control-row">
+          <button class="btn-adjust" id="btnAmountSub">−</button>
+          <div class="value-display amount-display">
+            <span class="currency-sign">$</span>
+            <input type="number" id="tradeAmountInput" value="100" min="1" step="10">
+          </div>
+          <button class="btn-adjust" id="btnAmountAdd">+</button>
+        </div>
+        <div class="amount-quick-btns">
+          <button class="quick-btn" data-val="10">$10</button>
+          <button class="quick-btn" data-val="50">$50</button>
+          <button class="quick-btn" data-val="100">$100</button>
+          <button class="quick-btn" data-val="500">$500</button>
+        </div>
+      </div>
+
+      <div class="payout-section">
+        <div class="payout-top">
+          <span class="payout-title">Ingreso</span>
+          <span class="payout-percent" id="payoutPercentText">87%</span>
+        </div>
+        <div class="payout-bottom" id="payoutAmountText">+$187.00</div>
+      </div>
+
+      <div class="action-buttons-wrapper">
+        <button class="trade-btn call-btn" id="btnExecuteCall">
+          <div class="btn-info">
+            <span class="btn-dir">SUBE</span>
+            <span class="btn-profit" id="callProfitTag">+$187.00</span>
+          </div>
+          <div class="btn-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+        </button>
+
+        <button class="trade-btn put-btn" id="btnExecutePut">
+          <div class="btn-info">
+            <span class="btn-dir">BAJA</span>
+            <span class="btn-profit" id="putProfitTag">+$187.00</span>
+          </div>
+          <div class="btn-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="mini-history-panel">
+        <div class="mini-history-header">Operaciones de hoy</div>
+        <div class="mini-history-list" id="miniHistoryList">
+          <div class="empty-msg">No hay operaciones recientes</div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <div class="modal-overlay" id="assetMenuModal">
+    <div class="asset-modal-content">
+      <div class="asset-modal-header">
+        <h2>Seleccionar Activo</h2>
+        <button class="close-modal" id="btnCloseAssetModal">✕</button>
+      </div>
+      <div class="asset-categories">
+        <button class="cat-btn active">Opciones</button>
+        <button class="cat-btn">Forex</button>
+        <button class="cat-btn">Cripto</button>
+        <button class="cat-btn">Materias primas</button>
+      </div>
+      <div class="asset-list-grid">
+        <div class="asset-card" data-pair="BTC/USD" data-payout="87" data-price="62150.00">
+          <div class="card-left">
+            <span class="card-icon" style="color:#ff8a00;">₿</span>
+            <span class="card-name">Bitcoin</span>
+          </div>
+          <div class="card-right">
+            <span class="card-payout">+87%</span>
+          </div>
+        </div>
+        <div class="asset-card" data-pair="ETH/USD" data-payout="85" data-price="3420.00">
+          <div class="card-left">
+            <span class="card-icon" style="color:#627eea;">Ξ</span>
+            <span class="card-name">Ethereum</span>
+          </div>
+          <div class="card-right">
+            <span class="card-payout">+85%</span>
+          </div>
+        </div>
+        <div class="asset-card" data-pair="EUR/USD" data-payout="89" data-price="1.0855">
+          <div class="card-left">
+            <span class="card-icon" style="color:#0072c6;">€</span>
+            <span class="card-name">EUR/USD</span>
+          </div>
+          <div class="card-right">
+            <span class="card-payout">+89%</span>
+          </div>
+        </div>
+        <div class="asset-card" data-pair="TSLA" data-payout="75" data-price="185.20">
+          <div class="card-left">
+            <span class="card-icon" style="color:#e82127;">T</span>
+            <span class="card-name">Tesla OTC</span>
+          </div>
+          <div class="card-right">
+            <span class="card-payout">+75%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="operar.js"></script>
+<script src="enhancements.js"></script>
+</body>
+</html>
