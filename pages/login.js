@@ -1,91 +1,43 @@
-function togglePassword() {
+﻿document.addEventListener('DOMContentLoaded', () => {
     const pwdInput = document.getElementById('passwordInput');
+    const togglePwd = document.getElementById('togglePwd');
     const eyeIcon = document.getElementById('eyeIcon');
-    if (pwdInput.type === 'password') {
-        pwdInput.type = 'text';
-        eyeIcon.classList.remove('fa-eye-slash');
-        eyeIcon.classList.add('fa-eye');
-    } else {
-        pwdInput.type = 'password';
-        eyeIcon.classList.remove('fa-eye');
-        eyeIcon.classList.add('fa-eye-slash');
+    const form = document.getElementById('loginForm');
+    const status = document.getElementById('loginStatus');
+
+    if (pwdInput && togglePwd && eyeIcon) {
+        togglePwd.addEventListener('click', () => {
+            const show = pwdInput.type === 'password';
+            pwdInput.type = show ? 'text' : 'password';
+            togglePwd.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+            eyeIcon.innerHTML = show
+                ? '<path d="M17.94 17.94A10 10 0 0 1 12 20c-6.4 0-10-8-10-8a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+                : '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>';
+        });
     }
-}
 
-const commonOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false }, tooltip: { enabled: false } },
-    scales: {
-        x: { display: false },
-        y: { display: false }
-    },
-    elements: {
-        point: { radius: 0 },
-        line: { tension: 0.4 }
-    },
-    animation: {
-        duration: 800,
-        easing: 'linear'
+    function showStatus(msg) {
+        if (!status) return;
+        status.textContent = msg;
+        status.classList.add('show');
+        status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-};
 
-const ctxBtc = document.getElementById('btcChart').getContext('2d');
+    document.querySelectorAll('.social-btn[data-provider]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const provider = btn.dataset.provider;
+            if (provider === 'Cuenta demo') {
+                window.location.href = 'Inicio.html';
+                return;
+            }
+            showStatus(`Conexión con ${provider} lista para configurar. Agregá tus credenciales de OAuth para habilitar el ingreso real.`);
+        });
+    });
 
-let gradientBtc = ctxBtc.createLinearGradient(0, 0, 0, 400);
-gradientBtc.addColorStop(0, 'rgba(247, 147, 26, 0.2)');   
-gradientBtc.addColorStop(1, 'rgba(247, 147, 26, 0)');
-
-let btcData = Array.from({length: 30}, () => Math.floor(Math.random() * 100) + 60000);
-
-const btcChart = new Chart(ctxBtc, {
-    type: 'line',
-    data: {
-        labels: Array.from({length: 30}, (_, i) => i),
-        datasets: [{
-            data: btcData,
-            borderColor: 'rgba(247, 147, 26, 0.6)',
-            backgroundColor: gradientBtc,
-            borderWidth: 2,
-            fill: true
-        }]
-    },
-    options: commonOptions
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showStatus('Modo demostración: el formulario validó tus datos. Conectá un backend de autenticación para habilitar el acceso real.');
+        });
+    }
 });
-
-const ctxEth = document.getElementById('ethChart').getContext('2d');
-
-let gradientEth = ctxEth.createLinearGradient(0, 0, 0, 400);
-gradientEth.addColorStop(0, 'rgba(98, 126, 234, 0.2)');   
-gradientEth.addColorStop(1, 'rgba(98, 126, 234, 0)');
-
-let ethData = Array.from({length: 30}, () => Math.floor(Math.random() * 50) + 3000);
-
-const ethChart = new Chart(ctxEth, {
-    type: 'line',
-    data: {
-        labels: Array.from({length: 30}, (_, i) => i),
-        datasets: [{
-            data: ethData,
-            borderColor: 'rgba(98, 126, 234, 0.6)',
-            backgroundColor: gradientEth,
-            borderWidth: 2,
-            fill: true
-        }]
-    },
-    options: commonOptions
-});
-
-setInterval(() => {
-    const lastBtc = btcChart.data.datasets[0].data[btcChart.data.datasets[0].data.length - 1];
-    const newBtc = lastBtc + (Math.random() - 0.5) * 500;
-    btcChart.data.datasets[0].data.push(newBtc);
-    btcChart.data.datasets[0].data.shift();
-    btcChart.update('none');
-
-    const lastEth = ethChart.data.datasets[0].data[ethChart.data.datasets[0].data.length - 1];
-    const newEth = lastEth + (Math.random() - 0.5) * 40;
-    ethChart.data.datasets[0].data.push(newEth);
-    ethChart.data.datasets[0].data.shift();
-    ethChart.update('none');
-}, 1000);

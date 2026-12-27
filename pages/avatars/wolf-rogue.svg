@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b6b9c"/><stop offset="1" stop-color="#c2636b"/></linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9aa8bd"/><stop offset="1" stop-color="#5d6b82"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="190" r="145" fill="#ffffff" opacity=".12"/>
+  <path d="M40 400c12-76 62-114 160-114s148 38 160 114z" fill="#242c3b" stroke="#141720" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M126 292c24 30 48 44 74 44s50-14 74-44l-14-24c-20 20-36 28-60 28s-40-8-60-28z" fill="#e04f63" stroke="#141720" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M214 312 240 372 262 310z" fill="#e04f63" stroke="#141720" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M100 168 92 58l78 62z" fill="url(#fur)" stroke="#141720" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M112 138 108 90l40 32z" fill="#3a4354"/>
+  <path d="M300 168 308 58l-78 62z" fill="url(#fur)" stroke="#141720" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M288 138 292 90l-40 32z" fill="#3a4354"/>
+  <path d="M106 176c0-62 40-98 94-98s94 36 94 98v42c0 70-40 108-94 108s-94-38-94-108z" fill="url(#fur)" stroke="#141720" stroke-width="8"/>
+  <path d="M126 212c26-20 48-42 74-60 26 18 48 40 74 60-12 54-40 94-74 108-34-14-62-54-74-108z" fill="#eef2f7" stroke="#141720" stroke-width="6"/>
+  <path d="M142 184h44M214 184h44" stroke="#141720" stroke-width="9" stroke-linecap="round"/>
+  <path d="m158 204 12-12 12 12z" fill="#ffb84d" stroke="#141720" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m218 204 12-12 12 12z" fill="#ffb84d" stroke="#141720" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M188 236h24l-12 14z" fill="#141720"/>
+  <path d="M168 260c16 16 48 16 64 0" fill="none" stroke="#141720" stroke-width="6" stroke-linecap="round"/>
+  <path d="m180 262 8 14 8-12" fill="#ffffff" stroke="#141720" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m204 264 8 12 8-14" fill="#ffffff" stroke="#141720" stroke-width="4" stroke-linejoin="round"/>
+</svg>

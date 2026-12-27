@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
   try {
   const monedas = [
     { n: "Bitcoin", s: "BTC", p: 60100, c: -0.05, col: "#f7931a" },
@@ -65,7 +65,7 @@
       (m) => `<div class="tendencia-card">
         <div>${icono(m)}<span class="crypto-badge ${dir(m.c)}">${pct(m.c)}</span></div>
         <b>$${fmt(m.p)}</b>
-        <small>${m.n} Â· ${m.s}</small>
+        <small>${m.n} · ${m.s}</small>
       </div>`
     )
     .join("");

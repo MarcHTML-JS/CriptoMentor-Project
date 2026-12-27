@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f1115">
   <script>
     (function () {
@@ -8,285 +10,391 @@
       document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
     })();
   </script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Perfil - CriptoMentor</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-
-
-    
-    header {
-      position: relative;
-      z-index: 50;
-      width: 100%;
-      padding: 1.75rem 2rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      display: flex;
-      gap: 2.5rem;
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--text);
-    }
-
-    nav a.activo {
-      color: var(--accent);
-    }
-
-    .user-profile {
-      position: absolute;
-      right: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      cursor: pointer;
-    }
-
-    .user-avatar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: 9999px;
-      background-color: var(--accent);
-      color: var(--bg);
-      font-weight: 700;
-      font-size: 0.875rem;
-    }
-
-    .user-name {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    main {
-      position: relative;
-      z-index: 10;
-      max-width: 50rem;
-      margin: 0 auto;
-      padding: 3rem 1rem;
-    }
-
-    .encabezado {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .encabezado h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .encabezado hr {
-      width: 4rem;
-      height: 2px;
-      border: none;
-      background-color: var(--accent);
-      margin: 0.5rem auto;
-    }
-
-    .encabezado p {
-      margin-top: 0.75rem;
-      font-size: 0.875rem;
-      color: var(--text-soft);
-    }
-
-    .perfil-card {
-      background-color: #161b22;
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 2rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .perfil-header-flex {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .avatar-grande {
-      width: 4.5rem;
-      height: 4.5rem;
-      border-radius: 9999px;
-      background-color: var(--accent);
-      color: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.75rem;
-      font-weight: 700;
-    }
-
-    .perfil-info h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .perfil-info p {
-      font-size: 0.875rem;
-      color: var(--text-soft);
-      margin-top: 0.25rem;
-    }
-
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-soft);
-      margin-bottom: 0.5rem;
-    }
-
-    .form-group input {
-      width: 100%;
-      background-color: var(--bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 0.6rem;
-      padding: 0.75rem 1rem;
-      font-size: 0.875rem;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-group input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(255, 159, 67, 0.15);
-    }
-
-    .btn-guardar {
-      display: inline-block;
-      width: 100%;
-      margin-top: 1rem;
-      padding: 0.75rem;
-      background-color: var(--accent);
-      color: var(--bg);
-      border: none;
-      border-radius: 0.6rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s;
-    }
-
-    .btn-guardar:hover {
-      opacity: 0.9;
-      transform: scale(1.01);
-    }
-
-    .btn-volver {
-      display: inline-block;
-      margin-top: 1.5rem;
-      text-align: center;
-      width: 100%;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      transition: color 0.2s;
-    }
-
-    .btn-volver:hover {
-      color: var(--accent);
-    }
-  </style>
+  <link rel="icon" type="image/png" href="image (4).webp">
+  <title>Configuración de Cuenta | CriptoMentor</title>
+  <link rel="stylesheet" href="miperfil.css">
   <link rel="stylesheet" href="enhancements.css">
 </head>
 <body>
 
   <header>
-    <nav>
+    <a class="brand" href="Inicio.html" aria-label="Inicio CriptoMentor">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 9.5L12 7L16 9.5V14.5L12 17L8 14.5V9.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </span>
+      <span class="brand-name">CriptoMentor</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
       <a href="contacto.html">Contacto</a>
       <a href="nosotros.html">Nosotros</a>
-      <a href="index.html">Inicio</a>
+      <a href="Inicio.html">Inicio</a>
+      <a href="historia.html">Historia</a>
     </nav>
-    <div class="user-profile">
+
+    <a href="Inicio.html" class="theme-back" aria-label="Volver al inicio">← Volver al inicio</a>
+
+    <div class="user-profile" id="userProfileBtn" aria-haspopup="true" aria-expanded="false">
       <span class="user-name">usuario_google</span>
       <div class="user-avatar">U</div>
+      <div class="user-dropdown" id="userDropdown" role="menu">
+        <a href="miperfil.html" role="menuitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Mi perfil
+        </a>
+        <a href="contacto.html" role="menuitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Contacto
+        </a>
+        <a href="login.html" role="menuitem" class="dropdown-danger" onclick="localStorage.clear();">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar sesión
+        </a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="encabezado">
+  <main class="settings-page">
+    <div class="settings-heading">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> MI CUENTA</span>
       <h1>Configuración de Cuenta</h1>
-      <hr>
-      <p>Administra los datos de tu perfil en CriptoMentor</p>
+      <p>Personalizá tu identidad, tu seguridad y la forma en que vivís CriptoMentor.</p>
     </div>
 
-    <div class="perfil-card">
-      <div class="perfil-header-flex">
-        <div class="avatar-grande">U</div>
-        <div class="perfil-info">
-          <h2>usuario_google</h2>
-          <p>usuario_google@gmail.com</p>
+    <div class="settings-shell">
+      <aside class="settings-sidebar">
+        <div class="side-profile">
+          <div class="side-avatar" id="sideAvatar"></div>
+          <div class="side-profile-text">
+            <strong id="sideName">usuario_google</strong>
+            <span><i class="status-online"></i> En línea · Plan Pro</span>
+          </div>
+        </div>
+
+        <nav class="settings-tabs" role="tablist" aria-label="Secciones de configuración">
+          <button type="button" class="settings-tab active" data-panel="perfil" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
+            <span>Mi perfil</span>
+          </button>
+          <button type="button" class="settings-tab" data-panel="apariencia" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <span>Apariencia</span>
+          </button>
+          <button type="button" class="settings-tab" data-panel="seguridad" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Seguridad</span>
+          </button>
+          <button type="button" class="settings-tab" data-panel="notificaciones" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Notificaciones</span>
+          </button>
+          <button type="button" class="settings-tab" data-panel="privacidad" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Privacidad</span>
+          </button>
+          <button type="button" class="settings-tab" data-panel="preferencias" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="var(--surface-solid)"/><circle cx="15" cy="12" r="2" fill="var(--surface-solid)"/><circle cx="10" cy="18" r="2" fill="var(--surface-solid)"/></svg>
+            <span>Preferencias</span>
+          </button>
+        </nav>
+
+        <div class="side-foot">
+          <div class="side-foot-row"><span>Miembro desde</span><strong>2026</strong></div>
+          <div class="side-foot-row"><span>Nivel</span><strong>7 · Explorador</strong></div>
+          <div class="xp-mini"><span style="width:72%"></span></div>
+        </div>
+      </aside>
+
+      <div class="settings-content">
+        <!-- ============ PERFIL Y AVATAR ============ -->
+        <section id="panel-perfil" class="settings-panel active" role="tabpanel">
+          <div class="profile-hero">
+            <div class="hero-avatar-col">
+              <div class="hero-avatar-wrap">
+                <div class="hero-avatar-ring"></div>
+                <div class="hero-avatar" id="avatarPreview"></div>
+                <span class="hero-status" title="En línea"></span>
+              </div>
+              <button type="button" class="btn-change-photo" id="changePhotoBtn" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                Cambiar foto
+              </button>
+            </div>
+            <div class="hero-info">
+              <div class="hero-top-row">
+                <h2 id="previewName">usuario_google</h2>
+                <span class="plan-chip">✦ PRO</span>
+              </div>
+              <p id="previewEmail">usuario_google@gmail.com</p>
+              <p class="hero-bio" id="previewBio">Aprendiendo a invertir con criterio y acompañado por IA.</p>
+              <div class="xp-bar">
+                <div class="xp-label"><span>Nivel 7 · Explorador</span><span>72% para el nivel 8</span></div>
+                <div class="xp-track"><span></span></div>
+              </div>
+              <div class="hero-stats">
+                <div><strong>12</strong><span>Señales seguidas</span></div>
+                <div><strong>3</strong><span>Listas de vigilancia</span></div>
+                <div><strong>48</strong><span>Días activo</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="card-head">
+              <div>
+                <h3>Datos personales</h3>
+                <p>Tu información pública y de contacto.</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="usernameInput">Nombre de usuario</label>
+                <div class="input-icon"><span>@</span><input type="text" id="usernameInput" value="usuario_google" maxlength="28" autocomplete="username" placeholder="tu_usuario"></div>
+              </div>
+              <div class="field">
+                <label for="emailInput">Correo electrónico</label>
+                <div class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><input type="email" id="emailInput" value="usuario_google@gmail.com" autocomplete="email" placeholder="tu@email.com"></div>
+              </div>
+              <div class="field">
+                <label for="fullNameInput">Nombre completo</label>
+                <input type="text" id="fullNameInput" value="" placeholder="Cómo querés que te llamemos">
+              </div>
+              <div class="field">
+                <label for="phoneInput">Teléfono <small>(opcional)</small></label>
+                <input type="tel" id="phoneInput" value="" placeholder="+54 9 11 1234-5678">
+              </div>
+              <div class="field">
+                <label for="countryInput">País / Región</label>
+                <select id="countryInput">
+                  <option value="Argentina" selected>Argentina</option>
+                  <option value="España">España</option>
+                  <option value="México">México</option>
+                  <option value="Colombia">Colombia</option>
+                  <option value="Chile">Chile</option>
+                  <option value="Perú">Perú</option>
+                  <option value="Uruguay">Uruguay</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="langInput">Idioma de la interfaz</label>
+                <select id="langInput">
+                  <option value="es" selected>Español</option>
+                  <option value="en">English</option>
+                  <option value="pt">Português</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="bioInput">Biografía</label>
+                <textarea id="bioInput" rows="3" maxlength="180" placeholder="Contale a la comunidad sobre vos...">Aprendiendo a invertir con criterio y acompañado por IA.</textarea>
+                <small class="field-hint"><span id="bioCount">66</span>/180 caracteres</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ APARIENCIA ============ -->
+        <section id="panel-apariencia" class="settings-panel" role="tabpanel">
+          <div class="card">
+            <div class="card-head"><div><h3>Tema de la interfaz</h3><p>Elegí cómo se ve CriptoMentor. Se guarda en este navegador.</p></div></div>
+            <div class="theme-cards" id="themeCards">
+              <button type="button" class="theme-card" data-theme-choice="dark">
+                <span class="theme-preview dark"><i></i><i></i><i></i></span>
+                <strong>Modo oscuro</strong><small>Ideal para largas sesiones</small>
+              </button>
+              <button type="button" class="theme-card" data-theme-choice="light">
+                <span class="theme-preview light"><i></i><i></i><i></i></span>
+                <strong>Modo claro</strong><small>Limpio y luminoso</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h3>Color de acento</h3><p>Dale tu toque a los botones, enlaces y destacados.</p></div></div>
+            <div class="accent-swatches" id="accentSwatches">
+              <button type="button" class="swatch" data-accent="#ff9f43" style="--sw:#ff9f43" title="Naranja CriptoMentor" aria-label="Naranja"></button>
+              <button type="button" class="swatch" data-accent="#4da3ff" style="--sw:#4da3ff" title="Azul Océano" aria-label="Azul"></button>
+              <button type="button" class="swatch" data-accent="#a78bfa" style="--sw:#a78bfa" title="Violeta Neón" aria-label="Violeta"></button>
+              <button type="button" class="swatch" data-accent="#35d07f" style="--sw:#35d07f" title="Verde Mercado" aria-label="Verde"></button>
+              <button type="button" class="swatch" data-accent="#ff7eb3" style="--sw:#ff7eb3" title="Rosa Coral" aria-label="Rosa"></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h3>Efectos y movimiento</h3><p>Activá o desactivá los detalles animados.</p></div></div>
+            <div class="toggle-list">
+              <div class="toggle-row"><div><strong>Bolitas flotantes</strong><p>Las partículas suaves del fondo.</p></div><label class="switch"><input type="checkbox" id="particlesToggle" checked><span></span></label></div>
+              <div class="toggle-row"><div><strong>Animaciones de interfaz</strong><p>Transiciones, brillos y movimiento de tarjetas.</p></div><label class="switch"><input type="checkbox" id="effectsToggle" checked><span></span></label></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SEGURIDAD ============ -->
+        <section id="panel-seguridad" class="settings-panel" role="tabpanel">
+          <div class="card">
+            <div class="card-head"><div><h3>Cambiar contraseña</h3><p>Usá al menos 8 caracteres, una mayúscula y un número.</p></div></div>
+            <form id="passwordForm" class="form-grid">
+              <div class="field full">
+                <label for="currentPwd">Contraseña actual</label>
+                <div class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="password" id="currentPwd" placeholder="Ingresá tu contraseña actual" autocomplete="current-password"></div>
+              </div>
+              <div class="field">
+                <label for="newPwd">Nueva contraseña</label>
+                <div class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="password" id="newPwd" placeholder="Mínimo 8 caracteres" autocomplete="new-password"></div>
+              </div>
+              <div class="field">
+                <label for="confirmPwd">Confirmar contraseña</label>
+                <div class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><input type="password" id="confirmPwd" placeholder="Repetí la nueva contraseña" autocomplete="new-password"></div>
+              </div>
+              <div class="field full">
+                <div class="strength"><span>Seguridad:</span><div class="strength-track"><i id="strengthFill"></i></div><strong id="strengthLabel">Sin ingresar</strong></div>
+              </div>
+              <div class="field full"><button type="submit" class="btn-primary">Actualizar contraseña</button></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h3>Protección de cuenta</h3><p>Capas extra de seguridad para tu perfil.</p></div></div>
+            <div class="toggle-list">
+              <div class="toggle-row"><div><strong>Verificación en dos pasos (2FA)</strong><p>Código adicional al iniciar sesión en un dispositivo nuevo.</p></div><label class="switch"><input type="checkbox" id="twoFactorToggle"><span></span></label></div>
+              <div class="toggle-row"><div><strong>Alertas de inicio de sesión</strong><p>Recibí un aviso cuando se accede desde otro dispositivo.</p></div><label class="switch"><input type="checkbox" id="loginAlertsToggle" checked><span></span></label></div>
+              <div class="toggle-row"><div><strong>Correo de recuperación</strong><span class="verified-pill">✓ Verificado</span><p id="recoveryEmailText">usuario_google@gmail.com</p></div><button type="button" class="btn-soft" id="editRecoveryBtn">Cambiar</button></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h3>Sesiones activas</h3><p>Dispositivos con acceso a tu cuenta.</p></div><button type="button" class="btn-danger-soft" id="closeAllSessionsBtn">Cerrar todas</button></div>
+            <div class="session-list">
+              <div class="session-item"><span class="session-icon">💻</span><div><strong>Este dispositivo <em>Actual</em></strong><p>Windows · Chrome · Buenos Aires, AR</p></div><span class="session-time">Ahora</span></div>
+              <div class="session-item"><span class="session-icon">📱</span><div><strong>iPhone 15</strong><p>Safari · Buenos Aires, AR</p></div><button type="button" class="session-close" data-session="iPhone 15">Cerrar</button></div>
+              <div class="session-item"><span class="session-icon">🖥️</span><div><strong>MacBook Pro</strong><p>Chrome · Madrid, ES</p></div><button type="button" class="session-close" data-session="MacBook Pro">Cerrar</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ NOTIFICACIONES ============ -->
+        <section id="panel-notificaciones" class="settings-panel" role="tabpanel">
+          <div class="card">
+            <div class="card-head"><div><h3>Alertas y avisos</h3><p>Decidí qué novedades querés recibir y por dónde.</p></div></div>
+            <div class="toggle-list">
+              <div class="toggle-row"><div><strong>Alertas de precio</strong><p>Avisos cuando un activo de tu lista alcanza el valor configurado.</p></div><label class="switch"><input type="checkbox" id="notifPrice" checked><span></span></label></div>
+              <div class="toggle-row"><div><strong>Señales de tu asistente IA</strong><p>Resúmenes y oportunidades detectadas por CriptoMentor.</p></div><label class="switch"><input type="checkbox" id="notifAI" checked><span></span></label></div>
+              <div class="toggle-row"><div><strong>Respuestas en el chat</strong><p>Notificación cuando la IA termina de analizar tu consulta.</p></div><label class="switch"><input type="checkbox" id="notifChat" checked><span></span></label></div>
+              <div class="toggle-row"><div><strong>Resumen semanal del mercado</strong><p>Un mail cada lunes con el panorama de tus activos.</p></div><label class="switch"><input type="checkbox" id="notifWeekly"><span></span></label></div>
+              <div class="toggle-row"><div><strong>Novedades y lanzamientos</strong><p>Funciones nuevas y mejoras de la plataforma.</p></div><label class="switch"><input type="checkbox" id="notifNews"><span></span></label></div>
+              <div class="toggle-row"><div><strong>Avisos de seguridad</strong><p>Recomendamos mantenerlos activados.</p></div><label class="switch"><input type="checkbox" id="notifSecurity" checked disabled><span></span></label></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>Horario sin interrupciones</h3><p>Silenciá las notificaciones en el horario que elijas.</p></div></div>
+            <div class="form-grid two">
+              <div class="field"><label for="quietFrom">Desde</label><input type="time" id="quietFrom" value="22:00"></div>
+              <div class="field"><label for="quietTo">Hasta</label><input type="time" id="quietTo" value="08:00"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PRIVACIDAD ============ -->
+        <section id="panel-privacidad" class="settings-panel" role="tabpanel">
+          <div class="card">
+            <div class="card-head"><div><h3>Visibilidad del perfil</h3><p>Quién puede ver tu avatar, nombre y actividad.</p></div></div>
+            <div class="segmented" id="visibilityOptions" role="group" aria-label="Visibilidad del perfil">
+              <button type="button" data-visibility="publico" class="active">🌍 Público</button>
+              <button type="button" data-visibility="amigos">👥 Solo amigos</button>
+              <button type="button" data-visibility="privado">🔒 Privado</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>Datos compartidos</h3><p>Controlá qué información mostramos.</p></div></div>
+            <div class="toggle-list">
+              <div class="toggle-row"><div><strong>Mostrar portafolio</strong><p>Visible en tu perfil público.</p></div><label class="switch"><input type="checkbox" id="privPortfolio" checked><span></span></label></div>
+              <div class="toggle-row"><div><strong>Mostrar actividad de trading</strong><p>Operaciones y resultados recientes.</p></div><label class="switch"><input type="checkbox" id="privTrades"><span></span></label></div>
+              <div class="toggle-row"><div><strong>Permitir menciones</strong><p>Que otros usuarios puedan etiquetarte.</p></div><label class="switch"><input type="checkbox" id="privMentions" checked><span></span></label></div>
+              <div class="toggle-row"><div><strong>Estadísticas de uso anónimas</strong><p>Nos ayudan a mejorar el asistente, sin identificar tus datos.</p></div><label class="switch"><input type="checkbox" id="privAnalytics" checked><span></span></label></div>
+            </div>
+          </div>
+          <div class="card danger-zone">
+            <div class="card-head"><div><h3>Tus datos</h3><p>Descargá una copia o cerrá tu cuenta definitivamente.</p></div></div>
+            <div class="danger-actions">
+              <button type="button" class="btn-soft" id="exportDataBtn">Descargar mis datos (.json)</button>
+              <button type="button" class="btn-danger" id="deleteAccountBtn">Eliminar cuenta</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PREFERENCIAS ============ -->
+        <section id="panel-preferencias" class="settings-panel" role="tabpanel">
+          <div class="card">
+            <div class="card-head"><div><h3>Formato y mercado</h3><p>Adaptá los números y gráficos a tu forma de operar.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="currencyInput">Moneda principal</label><select id="currencyInput"><option value="USD" selected>USD · Dólar estadounidense</option><option value="EUR">EUR · Euro</option><option value="ARS">ARS · Peso argentino</option><option value="MXN">MXN · Peso mexicano</option></select></div>
+              <div class="field"><label for="chartInput">Estilo de gráfico</label><select id="chartInput"><option value="area" selected>Área suave</option><option value="line">Línea</option><option value="candles">Velas japonesas</option></select></div>
+              <div class="field full"><label>Perfil de riesgo</label>
+                <div class="risk-cards" id="riskCards">
+                  <button type="button" data-risk="conservador"><strong>Conservador</strong><span>Priorizá estabilidad</span></button>
+                  <button type="button" data-risk="moderado" class="active"><strong>Moderado</strong><span>Equilibrio y diversificación</span></button>
+                  <button type="button" data-risk="agresivo"><strong>Agresivo</strong><span>Mayor exposición y volatilidad</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>Activos favoritos</h3><p>Marcá los que querés ver primero en tu panel.</p></div></div>
+            <div class="asset-chips" id="assetChips">
+              <button type="button" class="asset-chip active" data-asset="BTC">₿ Bitcoin</button>
+              <button type="button" class="asset-chip active" data-asset="ETH">Ξ Ethereum</button>
+              <button type="button" class="asset-chip active" data-asset="SOL">◎ Solana</button>
+              <button type="button" class="asset-chip" data-asset="ADA">₳ Cardano</button>
+              <button type="button" class="asset-chip" data-asset="XRP">✕ Ripple</button>
+              <button type="button" class="asset-chip" data-asset="DOGE">Ð Dogecoin</button>
+              <button type="button" class="asset-chip" data-asset="AVAX">▲ Avalanche</button>
+              <button type="button" class="asset-chip" data-asset="DOT">● Polkadot</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="settings-actions">
+          <button type="button" class="btn-ghost" id="resetBtn">Restablecer cambios</button>
+          <button type="button" class="btn-primary" id="saveBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Guardar cambios
+          </button>
         </div>
       </div>
-
-      <form onsubmit="event.preventDefault(); alert('Cambios guardados correctamente');">
-        <div class="form-group">
-          <label for="nombre">Nombre de Usuario</label>
-          <input type="text" id="nombre" value="usuario_google">
-        </div>
-
-        <div class="form-group">
-          <label for="email">Correo Electrónico</label>
-          <input type="email" id="email" value="usuario_google@gmail.com">
-        </div>
-
-        <div class="form-group">
-          <label for="password">Nueva Contraseña</label>
-          <input type="password" id="password" placeholder="••••••••">
-        </div>
-
-        <button type="submit" class="btn-guardar">Guardar Cambios</button>
-      </form>
-
-      <a href="index.html" class="btn-volver">← Volver al Inicio</a>
     </div>
   </main>
 
-<script src="enhancements.js"></script>
+  <div class="picker-backdrop" id="avatarPicker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" hidden>
+    <div class="picker-menu">
+      <div class="picker-head">
+        <div>
+          <h3 id="pickerTitle">Elegí tu foto de perfil</h3>
+          <p>Seleccioná un personaje y se aplica en todo CriptoMentor.</p>
+        </div>
+        <button type="button" class="picker-close" id="pickerClose" aria-label="Cerrar menú">✕</button>
+      </div>
+      <div class="picker-grid" id="pickerGrid" role="listbox" aria-label="Personajes disponibles"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><span id="toastText"></span></div>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <span class="modal-icon">!</span>
+      <h3 id="modalTitle">¿Eliminar tu cuenta?</h3>
+      <p id="modalText">Esta acción no se puede deshacer en modo demostración. Se borrarán tus preferencias guardadas en este navegador.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="modalCancel">Cancelar</button>
+        <button type="button" class="btn-danger" id="modalConfirm">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="enhancements.js"></script>
+  <script src="miperfil.js"></script>
 </body>
 </html>

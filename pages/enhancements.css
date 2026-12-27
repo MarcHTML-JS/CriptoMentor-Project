@@ -1,4 +1,4 @@
-﻿/* ===== CriptoMentor Theme (shared) ===== */
+/* ===== CriptoMentor Theme (shared) ===== */
 :root {
   --bg: #0f1115;
   --bg-elev: #171a20;
@@ -68,32 +68,9 @@ body {
   background-color: var(--bg);
   color: var(--text);
 }
-/* Subtle professional background for all pages */
-body.cm-themed-bg::before,
-body:not(.no-theme-bg)::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 900px 520px at 50% -8%, var(--hero-glow), transparent 68%),
-    radial-gradient(ellipse 700px 380px at 80% 0%, var(--hero-glow-2), transparent 70%),
-    linear-gradient(180deg, var(--page-top) 0%, var(--bg) 42%, var(--bg) 100%);
-}
-body.cm-themed-bg::after,
-body:not(.no-theme-bg)::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 55% at 50% 10%, black 0%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 10%, black 0%, transparent 100%);
+/* Solid themed background + subtle floating particles (no grid) */
+body {
+  background: var(--bg);
 }
 /* Theme toggle (shared) */
 .theme-toggle {
@@ -246,3 +223,177 @@ input:focus-visible {
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(10px);
 }
+
+/* ===== Shared canonical header (identical across all content pages) ===== */
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 1rem 2rem;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  margin: 0;
+}
+body > header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--text);
+  flex-shrink: 0;
+}
+body > header .brand-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--accent-soft), rgba(255,159,67,0.04));
+  border: 1px solid rgba(255,159,67,0.25);
+  color: var(--accent);
+  box-shadow: 0 6px 18px rgba(255,159,67,0.12);
+}
+body > header .brand-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+body > header nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+body > header nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0.25rem 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+body > header nav a:hover { color: var(--text); }
+body > header nav a.activo,
+body > header nav a.active { color: var(--accent); }
+body > header nav a.activo::after,
+body > header nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.45rem;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+body > header .theme-toggle {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+body > header .theme-back {
+  margin-left: auto;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: all 0.2s ease;
+}
+body > header .theme-back:hover { color: var(--accent); border-color: rgba(255,159,67,0.35); }
+body > header .user-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem 0.35rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+body > header .user-profile:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+body > header .user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffb067, #ff8f3a);
+  color: #1a1a1a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(255,159,67,0.25);
+}
+body > header .user-avatar .cm-av-art,
+body > header .user-avatar .cm-av-img { width: 100%; height: 100%; border-radius: inherit; }
+body > header .user-name {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+body > header .user-dropdown {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  min-width: 13rem;
+  z-index: 999;
+  display: none;
+  padding: 0.4rem;
+  backdrop-filter: blur(12px);
+}
+body > header .user-dropdown.show { display: block; }
+body > header .user-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+  border-radius: 8px;
+  transition: all 0.18s ease;
+}
+body > header .user-dropdown a:hover { background: var(--surface-hover); color: var(--text); }
+body > header .user-dropdown a svg { color: var(--text-soft); flex-shrink: 0; }
+body > header .user-dropdown a:hover svg { color: var(--accent); }
+body > header .user-dropdown a.dropdown-danger:hover { color: #ef6a6a !important; }
+
+/* Shared content layer above themed background */
+body > main, body > footer, body > .container { position: relative; z-index: 1; }
+
+@media (max-width: 1100px) {
+  body > header { padding: 1rem 1.25rem; flex-wrap: wrap; }
+  body > header nav { order: 3; width: 100%; justify-content: center; gap: 1.5rem; padding-top: 0.25rem; }
+  body > header .theme-toggle { margin-left: auto; }
+}
+@media (max-width: 700px) {
+  body > header .theme-toggle-label, body > header .user-name { display: none; }
+}
+@media (max-width: 420px) {
+  body > header .brand-name { display: none; }
+}
+
+.cm-av-img { display: block; width: 100%; height: 100%; object-fit: cover; }

@@ -77,8 +77,12 @@ function initReveal() {
 }
 
 function initParticles(canvasId = 'particles-bg') {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
+    let canvas = document.getElementById(canvasId);
+    if (!canvas) {
+        canvas = document.createElement('canvas');
+        canvas.id = canvasId;
+        document.body.prepend(canvas);
+    }
 
     const ctx = canvas.getContext('2d');
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -125,6 +129,92 @@ function initParticles(canvasId = 'particles-bg') {
     draw();
 
     window.addEventListener('resize', resize);
+}
+
+/* ===== Profile characters & shared account preferences ===== */
+const CM_AVATARS = [
+    { id: 'ape-cool',      name: 'Mono Genial',     file: 'avatars/ape-cool.svg' },
+    { id: 'ape-astronaut', name: 'Mono Astronauta', file: 'avatars/ape-astronaut.svg' },
+    { id: 'fox-neon',      name: 'Zorro Neón',      file: 'avatars/fox-neon.svg' },
+    { id: 'robot-friend',  name: 'Robot Amigo',     file: 'avatars/robot-friend.svg' },
+    { id: 'panda-beats',   name: 'Panda Beats',     file: 'avatars/panda-beats.svg' },
+    { id: 'cat-king',      name: 'Rey Gato',        file: 'avatars/cat-king.svg' },
+    { id: 'bull-boss',     name: 'Toro Jefe',       file: 'avatars/bull-boss.svg' },
+    { id: 'alien-chill',   name: 'Alien Chill',     file: 'avatars/alien-chill.svg' },
+    { id: 'frog-hipster',  name: 'Rana Hipster',    file: 'avatars/frog-hipster.svg' },
+    { id: 'wolf-rogue',    name: 'Lobo Rogue',      file: 'avatars/wolf-rogue.svg' }
+];
+window.CM_AVATARS = CM_AVATARS;
+
+const CM_DEFAULT_PROFILE = {
+    username: 'usuario_google',
+    email: 'usuario_google@gmail.com',
+    fullName: '',
+    phone: '',
+    country: 'Argentina',
+    lang: 'es',
+    bio: 'Aprendiendo a invertir con criterio y acompañado por IA.',
+    avatar: 'ape-cool'
+};
+const CM_DEFAULT_VISUALS = {
+    accent: '#ff9f43',
+    particles: true,
+    effects: true
+};
+
+function getCMProfile() {
+    try {
+        return Object.assign({}, CM_DEFAULT_PROFILE, JSON.parse(localStorage.getItem('cm-profile') || '{}'));
+    } catch (e) {
+        return Object.assign({}, CM_DEFAULT_PROFILE);
+    }
+}
+function saveCMProfile(profile) {
+    try { localStorage.setItem('cm-profile', JSON.stringify(profile)); } catch (e) { /* storage unavailable */ }
+}
+function getCMVisuals() {
+    try {
+        return Object.assign({}, CM_DEFAULT_VISUALS, JSON.parse(localStorage.getItem('cm-visuals') || '{}'));
+    } catch (e) {
+        return Object.assign({}, CM_DEFAULT_VISUALS);
+    }
+}
+function saveCMVisuals(visuals) {
+    try { localStorage.setItem('cm-visuals', JSON.stringify(visuals)); } catch (e) { /* storage unavailable */ }
+}
+function cmAvatarHTML(profile) {
+    const item = CM_AVATARS.find(a => a.id === profile.avatar) || CM_AVATARS[0];
+    return '<img class="cm-av-img" src="' + item.file + '" alt="">';
+}
+window.cmAvatarHTML = cmAvatarHTML;
+window.getCMProfile = getCMProfile;
+window.getCMVisuals = getCMVisuals;
+window.saveCMProfile = saveCMProfile;
+window.saveCMVisuals = saveCMVisuals;
+
+function applyCMProfile() {
+    const profile = getCMProfile();
+    const nameEl = document.querySelector('header .user-name');
+    const avatarEl = document.querySelector('header .user-avatar');
+    if (nameEl) nameEl.textContent = profile.username || CM_DEFAULT_PROFILE.username;
+    if (avatarEl) {
+        avatarEl.innerHTML = cmAvatarHTML(profile);
+        avatarEl.title = profile.username || CM_DEFAULT_PROFILE.username;
+    }
+}
+
+function applyCMVisuals() {
+    const v = getCMVisuals();
+    const root = document.documentElement;
+    root.classList.toggle('hide-particles', v.particles === false);
+    root.classList.toggle('reduce-motion', v.effects === false);
+
+    let accent = v.accent;
+    if (!/^#[0-9a-fA-F]{6}$/.test(accent || '')) accent = CM_DEFAULT_VISUALS.accent;
+    root.style.setProperty('--accent', accent);
+    root.style.setProperty('--accent-hover', accent + 'dd');
+    root.style.setProperty('--accent-soft', accent + '1f');
+    root.style.setProperty('--accent-glow', accent + '47');
 }
 
 const COIN_IDS = ['bitcoin', 'ethereum', 'solana', 'binancecoin', 'ripple', 'cardano', 'dogecoin', 'tether', 'usd-coin', 'tron', 'avalanche-2', 'polkadot'];
@@ -279,6 +369,8 @@ function initMiniCharts() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    applyCMVisuals();
+    applyCMProfile();
     initReveal();
     initParticles();
     initLivePrices();
