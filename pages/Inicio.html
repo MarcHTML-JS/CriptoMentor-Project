@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CriptoMentor: tu asistente de IA para aprender, analizar y seguir el mercado cripto con claridad.">
+  <meta name="description" content="CriptoMentor: plataforma de inversión y análisis cripto con gráficos profesionales, cuenta demo de $10.000 y acceso desde cualquier dispositivo.">
   <meta name="theme-color" content="#0f1115">
   <script>
     (function () {
       var t = localStorage.getItem('cm-theme');
-      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     })();
   </script>
-  <title>CriptoMentor - Tu asistente de IA para invertir</title>
+  <title>CriptoMentor - Plataforma de inversión y análisis cripto</title>
 
   <link rel="icon" href="image (4).webp">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -64,29 +64,151 @@
     <section class="hero encabezado">
       <p class="hero-eyebrow">
         <span class="eyebrow-dot" aria-hidden="true"></span>
-        Asistente inteligente para inversores
+        Plataforma de inversión y análisis
       </p>
       <h1>Cripto<span class="accent">Mentor</span></h1>
-      <p class="hero-subtitle">Aprendé, analizá y seguí el mercado cripto con información en tiempo real y el apoyo de una IA pensada para ayudarte a tomar mejores decisiones.</p>
+      <p class="hero-subtitle">Accedé a los mercados desde cualquier dispositivo con gráficos profesionales, cotizaciones actualizadas y una cuenta demo para practicar antes de operar.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="#mercado">
-          <span>Explorar mercado</span>
+        <a class="btn-primary" href="Operar.html">
+          <span>Abrir terminal</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
-        <a class="btn-secondary" href="#asistente-ia">Hablar con la IA</a>
+        <a class="btn-secondary" href="#mercado">Explorar mercado</a>
       </div>
       <div class="hero-trust">
         <div class="trust-item">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          <span>Datos en vivo</span>
+          <span>Acceso inmediato</span>
+        </div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="8" y="20" width="8" height="2" rx="1"/><path d="M12 17v3"/></svg>
+          <span>Multiplataforma</span>
         </div>
         <div class="trust-item">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Enfoque educativo</span>
+          <span>Cuenta demo gratuita</span>
         </div>
-        <div class="trust-item">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-          <span>Simple y claro</span>
+      </div>
+    </section>
+
+    <div class="market-ticker reveal" aria-label="Cotizaciones destacadas">
+      <div class="ticker-track">
+        <div class="ticker-item"><span class="ticker-sym">BTC</span><span class="ticker-price" data-coin-price="bitcoin">—</span><span class="ticker-change" data-coin-change="bitcoin">—</span></div>
+        <div class="ticker-item"><span class="ticker-sym">ETH</span><span class="ticker-price" data-coin-price="ethereum">—</span><span class="ticker-change" data-coin-change="ethereum">—</span></div>
+        <div class="ticker-item"><span class="ticker-sym">SOL</span><span class="ticker-price" data-coin-price="solana">—</span><span class="ticker-change" data-coin-change="solana">—</span></div>
+        <div class="ticker-item"><span class="ticker-sym">BNB</span><span class="ticker-price" data-coin-price="binancecoin">—</span><span class="ticker-change" data-coin-change="binancecoin">—</span></div>
+        <div class="ticker-item"><span class="ticker-sym">XRP</span><span class="ticker-price" data-coin-price="ripple">—</span><span class="ticker-change" data-coin-change="ripple">—</span></div>
+        <div class="ticker-item"><span class="ticker-sym">ADA</span><span class="ticker-price" data-coin-price="cardano">—</span><span class="ticker-change" data-coin-change="cardano">—</span></div>
+      </div>
+    </div>
+
+    <section class="anywhere-band reveal" id="dispositivos" aria-label="Multiplataforma">
+      <div class="anywhere-band-inner">
+        <div class="anywhere-copy">
+          <p class="section-kicker">Multiplataforma</p>
+          <h2>Acceso instantáneo a la inversión, en cualquier momento y en cualquier lugar</h2>
+          <p>Operá los activos más populares del mercado desde el dispositivo que elijas. Gráficos claros, herramientas de análisis y ejecución inmediata en una sola plataforma.</p>
+          <a href="Operar.html" class="btn-band">
+            <span>Empezar a operar</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="devices-stage" aria-label="Vista interactiva de la plataforma en computadora, tablet y teléfono">
+          <div class="device-desktop">
+            <div class="device-bar">
+              <span class="device-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="device-bar-title">BTC/USD · Gráfico interactivo</span>
+              <span class="device-bar-price" id="stagePrice">62.150,00</span>
+            </div>
+            <div class="device-chart">
+              <div class="device-chart-top">
+                <div>
+                  <strong id="stageQuote">62.150,00</strong>
+                  <span class="device-up" id="stageChange">+2,41%</span>
+                </div>
+                <div class="device-tfs" role="group" aria-label="Temporalidad">
+                  <button type="button" data-tf="30s">30s</button>
+                  <button type="button" data-tf="1m" class="on" aria-pressed="true">1m</button>
+                  <button type="button" data-tf="5m">5m</button>
+                  <button type="button" data-tf="1H">1H</button>
+                </div>
+              </div>
+              <svg id="stageChart" viewBox="0 0 460 150" preserveAspectRatio="none" role="img" aria-label="Gráfico de velas de BTC/USD">
+                <line x1="0" y1="30" x2="460" y2="30" class="grid-line"/>
+                <line x1="0" y1="75" x2="460" y2="75" class="grid-line"/>
+                <line x1="0" y1="120" x2="460" y2="120" class="grid-line"/>
+                <g class="candles" id="stageCandles"></g>
+                <polyline fill="none" class="ema-line" id="stageEma" points=""/>
+                <line x1="0" y1="0" x2="0" y2="150" class="stage-crosshair" id="stageCrosshair" visibility="hidden"/>
+                <circle r="3.5" class="stage-marker" id="stageMarker" visibility="hidden"/>
+              </svg>
+              <div class="device-chart-foot">
+                <span>EMA 12</span>
+                <span>Volumen</span>
+                <span id="stageTooltip" class="stage-tooltip">Pase el cursor sobre el gráfico</span>
+              </div>
+            </div>
+            <div class="device-actions">
+              <button type="button" class="dev-call" data-dir="call">SUBE</button>
+              <button type="button" class="dev-put" data-dir="put">BAJA</button>
+            </div>
+            <div class="device-result" id="stageResult" aria-live="polite">Demostración · elegí una dirección para simular una operación</div>
+            <div class="device-stand" aria-hidden="true"></div>
+          </div>
+
+          <div class="device-tablet">
+            <div class="device-bar mini"><span class="device-bar-title">ETH/USD</span><span class="device-bar-price">3.240,50</span></div>
+            <svg viewBox="0 0 180 92" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="24" x2="180" y2="24" class="grid-line"/>
+              <line x1="0" y1="56" x2="180" y2="56" class="grid-line"/>
+              <polyline fill="none" class="line-up" points="0,76 18,70 36,73 54,60 72,64 90,50 108,54 126,40 144,44 162,28 180,22"/>
+              <polyline fill="none" class="ema-line" points="0,80 18,76 36,74 54,68 72,66 90,60 108,58 126,50 144,46 162,38 180,32"/>
+              <circle cx="180" cy="22" r="3" class="dot-up"/>
+            </svg>
+            <div class="tablet-foot"><span>+1,86%</span><span>1H</span></div>
+          </div>
+
+          <a class="device-phone" href="Operar.html" aria-label="Abrir la terminal desde el teléfono">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <span class="phone-sym">SOL/USD</span>
+              <strong class="phone-price">148,20</strong>
+              <svg viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="22" x2="100" y2="22" class="grid-line"/>
+                <line x1="0" y1="46" x2="100" y2="46" class="grid-line"/>
+                <g class="candles">
+                  <line x1="10" y1="48" x2="10" y2="62" class="c-up"/><rect x="7" y="52" width="6" height="7" class="c-up"/>
+                  <line x1="26" y1="40" x2="26" y2="56" class="c-up"/><rect x="23" y="44" width="6" height="8" class="c-up"/>
+                  <line x1="42" y1="44" x2="42" y2="58" class="c-down"/><rect x="39" y="48" width="6" height="7" class="c-down"/>
+                  <line x1="58" y1="30" x2="58" y2="46" class="c-up"/><rect x="55" y="34" width="6" height="8" class="c-up"/>
+                  <line x1="74" y1="24" x2="74" y2="40" class="c-up"/><rect x="71" y="28" width="6" height="8" class="c-up"/>
+                  <line x1="90" y1="18" x2="90" y2="34" class="c-up"/><rect x="87" y="22" width="6" height="8" class="c-up"/>
+                </g>
+              </svg>
+              <span class="phone-btn">Operar</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="conditions-strip">
+        <div class="conditions-strip-inner">
+          <div class="condition-item">
+            <div class="condition-value">$10.000</div>
+            <div class="condition-label">de cuenta demo</div>
+            <p>Probá tu enfoque de inversión con una cuenta demo gratuita y saldo virtual.</p>
+          </div>
+          <div class="condition-item">
+            <div class="condition-value">$10</div>
+            <div class="condition-label">depósito mínimo</div>
+            <p>Accedé a la plataforma desde $10, con condiciones claras y sin comisiones.</p>
+          </div>
+          <div class="condition-item">
+            <div class="condition-value">$10</div>
+            <div class="condition-label">inversión mínima</div>
+            <p>Empezá con pequeñas cantidades y ajustá el monto de cada operación desde $10.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -216,22 +338,22 @@
         <div class="chat-header">
           <div class="chat-avatar" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M9 13v2"/><path d="M15 13v2"/>
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/>
             </svg>
           </div>
           <div class="chat-info">
-            <span class="chat-title">Cripto IA</span>
-            <span class="chat-status"><span class="status-dot" aria-hidden="true"></span>En línea</span>
+            <span class="chat-title">Consultas de mercado</span>
+            <span class="chat-status"><span class="status-dot" aria-hidden="true"></span>Canal de ayuda</span>
           </div>
         </div>
         <div class="chat-messages" id="chatMessages">
           <div class="message ai">
-            ¡Hola! Soy tu asistente de inversiones. ¿En qué proyecto o criptomoneda querés enfocar tu portafolio hoy?
+            Consultá conceptos del mercado o herramientas de la plataforma. Estamos acá para ayudarte.
           </div>
         </div>
         <div class="chat-input-wrapper">
           <div class="chat-input">
-            <input type="text" id="chatInput" placeholder="Hacé una pregunta sobre inversiones..." aria-label="Escribí tu consulta">
+            <input type="text" id="chatInput" placeholder="Escribí tu consulta sobre el mercado..." aria-label="Escribí tu consulta">
             <button type="button" id="chatSendBtn" aria-label="Enviar mensaje">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -239,7 +361,7 @@
               </svg>
             </button>
           </div>
-          <p class="chat-disclaimer">La IA brinda información educativa, no asesoramiento financiero personalizado.</p>
+          <p class="chat-disclaimer">Contenido educativo, no asesoramiento financiero personalizado.</p>
         </div>
       </div>
     </div>
@@ -386,10 +508,10 @@
       </div>
 
       <div class="feature-preview">
-        <img class="feature-img active" id="img-tab-estrategias" src="https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&w=900&auto=format&fit=crop" alt="Gráficos y estrategias de inversión en pantalla">
-        <img class="feature-img" id="img-tab-indicadores" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=900&auto=format&fit=crop" alt="Indicadores y análisis técnico">
-        <img class="feature-img" id="img-tab-seminarios" src="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?q=80&w=900&auto=format&fit=crop" alt="Seminario web en computadora">
-        <img class="feature-img" id="img-tab-chats" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=900&auto=format&fit=crop" alt="Equipo colaborando y conversando">
+        <img class="feature-img active" id="img-tab-estrategias" src="feature-strategies.jpg" alt="Gráficos y estrategias de inversión en pantalla">
+        <img class="feature-img" id="img-tab-indicadores" src="feature-indicators.jpg" alt="Indicadores y análisis técnico">
+        <img class="feature-img" id="img-tab-seminarios" src="feature-seminarios.jpg" alt="Seminario web en computadora">
+        <img class="feature-img" id="img-tab-chats" src="feature-chats.jpg" alt="Equipo colaborando y conversando">
       </div>
     </section>
 
@@ -469,7 +591,7 @@
         <article class="step-card">
           <span class="step-number">02</span>
           <h3>Explorá el mercado</h3>
-          <p>Consultá cotizaciones, valoraciones y señales del mercado con el apoyo del asistente inteligente.</p>
+          <p>Consultá cotizaciones, gráficos y señales del mercado en tiempo real desde una sola pantalla.</p>
           <a href="#mercado" class="step-link">Ver panorama <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </article>
         <article class="step-card">
@@ -507,7 +629,7 @@
         <div>
           <p class="section-kicker">Empezá hoy</p>
           <h2>Tomá decisiones con más confianza.</h2>
-          <p>CriptoMentor te acompaña con datos claros, seguimiento del mercado y una IA lista para responder tus dudas.</p>
+          <p>CriptoMentor te acompaña con datos claros, gráficos profesionales y una cuenta demo para practicar sin riesgo.</p>
         </div>
         <a class="btn-primary" href="Operar.html">
           <span>Ir a operar</span>
@@ -557,6 +679,7 @@
   </footer>
 
   <script src="chat.js"></script>
+  <script src="devices-stage.js"></script>
   <script src="enhancements.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 ﻿function initTheme() {
     const root = document.documentElement;
     const saved = localStorage.getItem('cm-theme');
-    const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+    const theme = saved === 'light' || saved === 'dark' ? saved : 'light';
     root.setAttribute('data-theme', theme);
 
     const header = document.querySelector('header');

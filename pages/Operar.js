@@ -453,8 +453,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function executeTrade(direction) {
     const asset = currentAsset();
-    if (!Number.isFinite(state.amount) || state.amount < 1) {
-      showToast('Ingresá un monto válido de al menos $1.', 'error');
+    if (!Number.isFinite(state.amount) || state.amount < 10) {
+      showToast('La inversión mínima es de $10.', 'error');
       return;
     }
     if (state.amount > balance()) {
@@ -758,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
   els.btnTimeAdd.addEventListener('click', () => stepTime(1));
 
   function setAmount(value) {
-    state.amount = Math.max(1, Math.round(Number(value) || 1));
+    state.amount = Math.max(10, Math.round(Number(value) || 10));
     els.tradeAmountInput.value = state.amount;
     els.quickAmounts.querySelectorAll('button').forEach((b) => b.classList.toggle('active', Number(b.dataset.val) === state.amount));
     updateOrderPanel();
