@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
         pickerGrid.innerHTML = AVATARS.map((a, i) => {
             const selected = profile.avatar === a.id;
             return '<button type="button" role="option" aria-selected="' + (selected ? 'true' : 'false') + '" class="picker-option' + (selected ? ' selected' : '') + '" data-avatar="' + a.id + '" title="' + a.name + '" style="animation-delay:' + (i * 0.02).toFixed(3) + 's">' +
-                '<span class="picker-check">✓</span>' +
+                '<span class="picker-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>' +
                 '<span class="picker-tile"><img src="' + a.file + '" alt="' + a.name + '" loading="lazy"></span>' +
                 '<span class="picker-name">' + a.name + '</span>' +
                 '</button>';
@@ -339,12 +339,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     $('#quietFrom')?.addEventListener('change', (e) => { settings.quietFrom = e.target.value; store('cm-settings', settings); });
     $('#quietTo')?.addEventListener('change', (e) => { settings.quietTo = e.target.value; store('cm-settings', settings); });
+    const VISIBILITY_HELP = {
+        publico: 'Tu perfil, avatar y actividad son visibles para cualquier persona en CriptoMentor.',
+        amigos: 'Solo las personas de tu lista de contactos pueden ver tu perfil y actividad.',
+        privado: 'Tu perfil y actividad permanecen ocultos para el resto de la comunidad.'
+    };
+    function updateVisibilityHelp(value) {
+        const help = $('#visibilityHelp');
+        if (help) help.textContent = VISIBILITY_HELP[value] || VISIBILITY_HELP.publico;
+    }
     $$('#visibilityOptions button').forEach((btn) => {
         btn.addEventListener('click', () => {
             settings.visibility = btn.dataset.visibility;
             store('cm-settings', settings);
             $$('#visibilityOptions button').forEach((b) => b.classList.toggle('active', b === btn));
-            showToast('Visibilidad del perfil: ' + btn.textContent.trim() + '.');
+            updateVisibilityHelp(settings.visibility);
+            showToast('Visibilidad del perfil: ' + (btn.dataset.label || 'Público') + '.');
         });
     });
     $$('#riskCards button').forEach((btn) => {
@@ -423,6 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
         $('#currencyInput') && ($('#currencyInput').value = settings.currency || 'USD');
         $('#chartInput') && ($('#chartInput').value = settings.chart || 'area');
         $$('#visibilityOptions button').forEach((b) => b.classList.toggle('active', b.dataset.visibility === settings.visibility));
+        updateVisibilityHelp(settings.visibility);
         $$('#riskCards button').forEach((b) => b.classList.toggle('active', b.dataset.risk === settings.risk));
         $$('.asset-chip').forEach((c) => c.classList.toggle('active', (settings.favorites || []).includes(c.dataset.asset)));
     }

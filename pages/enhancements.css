@@ -302,6 +302,9 @@ body > header .theme-toggle {
 }
 body > header .theme-back {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.86rem;

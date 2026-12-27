@@ -248,7 +248,10 @@ function updatePriceElements(data) {
         if (typeof change === 'number') {
             const up = change >= 0;
             changeEls.forEach((changeEl) => {
-                changeEl.textContent = `${up ? '▲' : '▼'} ${Math.abs(change).toFixed(2)}%`;
+                const arrow = up
+                    ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>'
+                    : '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+                changeEl.innerHTML = arrow + ' ' + Math.abs(change).toFixed(2) + '%';
                 changeEl.classList.remove('up', 'down');
                 changeEl.classList.add(up ? 'up' : 'down');
             });
