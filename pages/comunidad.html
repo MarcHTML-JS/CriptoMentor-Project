@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comunidad CriptoMentor: ideas y análisis publicados por inversores sobre mercado cripto, análisis técnico y estrategias.">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      var t = localStorage.getItem('cm-theme');
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    })();
+  </script>
+  <title>Comunidad | CriptoMentor</title>
+  <link rel="icon" type="image/png" href="image (4).webp">
+  <link rel="stylesheet" href="comunidad.css">
+  <link rel="stylesheet" href="enhancements.css">
+</head>
+<body>
+  <canvas id="particles-bg"></canvas>
+
+  <header>
+    <a class="brand" href="Inicio.html" aria-label="Inicio CriptoMentor">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 9.5L12 7L16 9.5V14.5L12 17L8 14.5V9.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </span>
+      <span class="brand-name">CriptoMentor</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <a href="contacto.html">Contacto</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="Inicio.html">Inicio</a>
+      <a href="historia.html">Historia</a>
+      <a href="comunidad.html" class="activo">Comunidad</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="user-profile" id="userProfileBtn" aria-haspopup="true" aria-expanded="false">
+        <span class="user-name">usuario_google</span>
+        <div class="user-avatar">U</div>
+        <div class="user-dropdown" id="userDropdown" role="menu">
+          <a href="miperfil.html" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Mi perfil
+          </a>
+          <a href="contacto.html" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Contacto
+          </a>
+          <a href="login.html" role="menuitem" class="dropdown-danger" onclick="localStorage.clear();">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Cerrar sesión
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="feed-page">
+    <div class="feed-topbar">
+      <div class="feed-heading">
+        <h1>Comunidad</h1>
+        <span class="feed-count" id="feedCount">Ideas de la comunidad</span>
+      </div>
+
+      <div class="feed-filters" role="group" aria-label="Filtrar por sala">
+        <button type="button" class="filter-tab active" data-cat="all" aria-pressed="true">Todas</button>
+        <button type="button" class="filter-tab" data-cat="mercado" aria-pressed="false">Mercado diario</button>
+        <button type="button" class="filter-tab" data-cat="tecnico" aria-pressed="false">Análisis técnico</button>
+        <button type="button" class="filter-tab" data-cat="estrategias" aria-pressed="false">Estrategias</button>
+        <button type="button" class="filter-tab" data-cat="soporte" aria-pressed="false">Soporte</button>
+      </div>
+
+      <div class="feed-tools">
+        <div class="feed-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="topicSearch" placeholder="Buscar ideas, activos..." aria-label="Buscar ideas en la comunidad">
+        </div>
+        <label class="feed-sort">
+          <span class="sr-only">Ordenar ideas</span>
+          <select id="topicSort" aria-label="Ordenar ideas">
+            <option value="recent">Recientes</option>
+            <option value="votes">Más valoradas</option>
+            <option value="replies">Más comentadas</option>
+          </select>
+        </label>
+        <button type="button" class="btn-publish" id="openComposerBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Publicar
+        </button>
+      </div>
+    </div>
+
+    <div id="topicList" class="feed-columns" aria-live="polite"></div>
+
+    <div id="emptyTopics" class="empty-state" hidden>
+      <p>No se encontraron ideas con esos criterios.</p>
+      <button type="button" class="btn-link-reset" id="resetFiltersBtn">Limpiar filtros</button>
+    </div>
+
+    <p class="feed-disclaimer">Las publicaciones de la comunidad expresan opiniones personales con fines exclusivamente educativos y no constituyen recomendación de inversión.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-mark">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 9.5L12 7L16 9.5V14.5L12 17L8 14.5V9.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </span>
+          <span class="brand-name">CriptoMentor</span>
+        </div>
+        <p>Educación y análisis cripto con una experiencia simple, moderna y profesional.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Producto</h4>
+          <a href="Inicio.html">Inicio</a>
+          <a href="Operar.html">Operar</a>
+          <a href="historia.html">Historia</a>
+        </div>
+        <div class="footer-col">
+          <h4>Compañía</h4>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="comunidad.html">Comunidad</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+        <div class="footer-col">
+          <h4>Cuenta</h4>
+          <a href="miperfil.html">Mi perfil</a>
+          <a href="login.html">Iniciar sesión</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CriptoMentor. Todos los derechos reservados.</span>
+      <span class="footer-note">La información mostrada es educativa y no constituye asesoramiento financiero.</span>
+    </div>
+  </footer>
+
+  <dialog id="postDialog" class="cm-dialog composer-dialog" aria-labelledby="composerTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="composerTitle">Publicar una idea</h2>
+        <p class="dialog-sub">Compartí tu análisis con la comunidad. Argumentá tus niveles y evitá promesas de rendimiento.</p>
+      </div>
+      <button type="button" class="dialog-close" data-close-dialog="postDialog" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="postForm" class="composer-form" novalidate>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="postCategory">Sala temática</label>
+          <select id="postCategory">
+            <option value="mercado">Mercado diario</option>
+            <option value="tecnico">Análisis técnico</option>
+            <option value="estrategias">Estrategias</option>
+            <option value="soporte">Soporte</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="postAsset">Gráfico del activo</label>
+          <select id="postAsset">
+            <option value="BTCUSD">BTCUSD · Bitcoin</option>
+            <option value="ETHUSD">ETHUSD · Ethereum</option>
+            <option value="SOLUSD">SOLUSD · Solana</option>
+            <option value="XAUUSD">XAUUSD · Oro</option>
+            <option value="SPX500">SPX500 · S&amp;P 500</option>
+            <option value="EURUSD">EURUSD · Euro / Dólar</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="postTitle">Título de la idea</label>
+        <input type="text" id="postTitle" maxlength="95" placeholder="Ej.: BTCUSD respeta el soporte diario y busca nuevos máximos" required>
+      </div>
+      <div class="field">
+        <label for="postBody">Desarrollo del análisis</label>
+        <textarea id="postBody" rows="5" maxlength="1200" placeholder="Contá qué ves en el gráfico, los niveles que estás siguiendo y qué invalidaría tu idea..." required></textarea>
+      </div>
+      <div class="dialog-foot">
+        <p id="postFeedback" class="form-feedback" role="status"></p>
+        <div class="dialog-foot-btns">
+          <button type="button" class="btn-secondary" data-close-dialog="postDialog">Cancelar</button>
+          <button type="submit" class="btn-primary">Publicar idea</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="threadDialog" class="cm-dialog thread-dialog" aria-labelledby="threadDialogTitle">
+    <div id="threadDialogContent"></div>
+  </dialog>
+
+  <script src="comunidad.js"></script>
+  <script src="enhancements.js"></script>
+</body>
+</html>

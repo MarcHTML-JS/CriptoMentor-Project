@@ -225,16 +225,21 @@ body > header {
   top: 0;
   z-index: 100;
   width: 100%;
-  padding: 1rem 2rem;
-  display: flex !important;
-  justify-content: space-between;
+  padding: 0.95rem 2.25rem;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 1.5rem;
+  column-gap: 1.5rem;
   border-bottom: 1px solid var(--border);
   background: var(--header-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   margin: 0;
+}
+body > header.top-bar {
+  display: flex !important;
+  grid-template-columns: none;
+  padding: 0 14px;
 }
 body > header .brand {
   display: inline-flex;
@@ -243,6 +248,11 @@ body > header .brand {
   text-decoration: none;
   color: var(--text);
   flex-shrink: 0;
+}
+body > header:not(.top-bar) > .brand {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
 }
 body > header .brand-mark {
   width: 2.25rem;
@@ -261,6 +271,26 @@ body > header .brand-name {
   letter-spacing: -0.01em;
   color: var(--text);
 }
+body > header:not(.top-bar) > nav {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  order: initial;
+}
+body > header:not(.top-bar) .header-actions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
 body > header nav {
   display: flex;
   gap: 2rem;
@@ -275,6 +305,7 @@ body > header nav a {
   padding: 0.25rem 0;
   position: relative;
   transition: color 0.2s ease;
+  white-space: nowrap;
 }
 body > header nav a:hover { color: var(--text); }
 body > header nav a.activo,
@@ -290,10 +321,12 @@ body > header nav a.active::after {
   background: var(--accent);
   border-radius: 2px;
 }
-body > header .theme-toggle {
-  margin-left: auto;
-  margin-right: 0.5rem;
+body > header:not(.top-bar) .theme-toggle {
+  margin-left: 0;
+  margin-right: 0;
 }
+body > header .header-actions > * { flex-shrink: 0; }
+body > header .header-actions .theme-back { margin-left: 0; }
 body > header .theme-back {
   margin-left: auto;
   display: inline-flex;
@@ -346,6 +379,10 @@ body > header .user-name {
   font-size: 0.86rem;
   color: var(--text-muted);
   font-weight: 500;
+  max-width: 9.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 body > header .user-dropdown {
   position: absolute;
@@ -381,13 +418,27 @@ body > header .user-dropdown a.dropdown-danger:hover { color: #ef6a6a !important
 /* Shared content layer above themed background */
 body > main, body > footer, body > .container { position: relative; z-index: 1; }
 
-@media (max-width: 1100px) {
-  body > header { padding: 1rem 1.25rem; flex-wrap: wrap; }
-  body > header nav { order: 3; width: 100%; justify-content: center; gap: 1.5rem; padding-top: 0.25rem; }
-  body > header .theme-toggle { margin-left: auto; }
+@media (max-width: 1280px) {
+  body > header:not(.top-bar) { padding: 0.9rem 1.25rem; column-gap: 1rem; }
+  body > header:not(.top-bar) > nav { gap: 1.35rem; }
+  body > header:not(.top-bar) .user-name,
+  body > header:not(.top-bar) .theme-toggle-label { display: none; }
 }
-@media (max-width: 700px) {
-  body > header .theme-toggle-label, body > header .user-name { display: none; }
+@media (max-width: 900px) {
+  body > header:not(.top-bar) { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.8rem; }
+  body > header:not(.top-bar) > .brand { grid-column: 1; grid-row: 1; }
+  body > header:not(.top-bar) > .header-actions { grid-column: 2; grid-row: 1; }
+  body > header:not(.top-bar) > nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    width: auto;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.4rem;
+    padding-top: 0.2rem;
+  }
 }
 @media (max-width: 420px) {
   body > header .brand-name { display: none; }

@@ -1,4 +1,58 @@
-﻿function initTheme() {
+function initHeader() {
+    const header = document.querySelector('body > header');
+    if (!header) return;
+
+    // Ensure the main nav always exposes Comunidad after Historia
+    const mainNav = header.querySelector('nav[aria-label="Navegación principal"]');
+    if (mainNav && !mainNav.querySelector('a[href="comunidad.html"]')) {
+        const a = document.createElement('a');
+        a.href = 'comunidad.html';
+        a.textContent = 'Comunidad';
+        mainNav.appendChild(a);
+    }
+
+    if (header.classList.contains('top-bar')) return;
+
+    // Group right-hand controls so the nav stays centered in a 1fr auto 1fr grid
+    let actions = header.querySelector(':scope > .header-actions');
+    if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'header-actions';
+        const profile = header.querySelector(':scope > .user-profile');
+        if (profile) {
+            header.insertBefore(actions, profile);
+        } else {
+            header.appendChild(actions);
+        }
+    }
+
+    const back = header.querySelector(':scope > .theme-back');
+    if (back) actions.prepend(back);
+    const profile = header.querySelector(':scope > .user-profile');
+    if (profile) actions.appendChild(profile);
+
+    // Highlight the current page link consistently
+    const file = (location.pathname.split('/').pop() || 'Inicio.html').toLowerCase();
+    const currentMap = {
+        'inicio.html': 'Inicio.html',
+        'contacto.html': 'contacto.html',
+        'nosotros.html': 'nosotros.html',
+        'historia.html': 'historia.html',
+        'comunidad.html': 'comunidad.html'
+    };
+    const activeHref = currentMap[file];
+    if (activeHref && mainNav) {
+        mainNav.querySelectorAll('a').forEach((a) => {
+            const href = (a.getAttribute('href') || '').split('#')[0];
+            const isCurrent = href.toLowerCase() === activeHref.toLowerCase();
+            a.classList.toggle('activo', isCurrent);
+            if (isCurrent) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+        });
+    }
+}
+
+function initTheme() {
     const root = document.documentElement;
     const saved = localStorage.getItem('cm-theme');
     const theme = saved === 'light' || saved === 'dark' ? saved : 'light';
@@ -24,11 +78,23 @@
         });
         btn.title = theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
 
-        const profile = header.querySelector('.user-profile');
-        if (profile) {
-            header.insertBefore(btn, profile);
+        const actions = header.querySelector('.header-actions');
+        if (actions) {
+            const profile = actions.querySelector('.user-profile');
+            if (profile) actions.insertBefore(btn, profile);
+            else actions.appendChild(btn);
         } else {
-            header.appendChild(btn);
+            const topRight = header.querySelector('.top-bar-right');
+            const profile = header.querySelector('.user-profile');
+            if (topRight) {
+                const anchor = topRight.querySelector('.header-profile-btn, .btn-deposit-main');
+                if (anchor) topRight.insertBefore(btn, anchor);
+                else topRight.appendChild(btn);
+            } else if (profile) {
+                header.insertBefore(btn, profile);
+            } else {
+                header.appendChild(btn);
+            }
         }
     } else if (!document.getElementById('themeToggle')) {
         // Floating fallback for pages without header
@@ -371,6 +437,7 @@ function initMiniCharts() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    initHeader();
     initTheme();
     applyCMVisuals();
     applyCMProfile();
